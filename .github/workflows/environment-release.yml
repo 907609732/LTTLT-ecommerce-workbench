@@ -84,15 +84,15 @@ jobs:
           $version = (Get-Content package.json -Raw | ConvertFrom-Json).version
           if ($version -notmatch '^\d+\.\d+\.\d+$') { throw 'Invalid checked-out package version.' }
           "ERP_VERSION=$version" >> $env:GITHUB_ENV
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: environment-windows-${{ github.sha }}-${{ github.run_id }}
           path: ${{ runner.temp }}/environment-inputs/windows
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: environment-linux-${{ github.sha }}-${{ github.run_id }}
           path: ${{ runner.temp }}/environment-inputs/linux
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: fnos-native-${{ github.sha }}-${{ github.run_id }}
           path: ${{ runner.temp }}/environment-inputs/fnos
